@@ -9,7 +9,7 @@ HTML / CSS / JavaScript だけで作った静的サイトなので、`index.html
 index.html     … ページ本体（文章はここを編集）
 css/style.css  … デザイン（色は先頭の :root で一括変更可）
 js/main.js     … スマホメニュー・スクロール演出
-images/        … ロゴ（logo-*）、イラスト（illust-*.svg、オリジナル）、施工事例の写真（works-*）
+images/        … ロゴ（logo-*）、写真（photo-water-*）、イラスト（illust-*.svg、オリジナル）、施工事例の写真（works-*）
 favicon.png    … ブラウザのタブに出るアイコン
 ```
 
@@ -31,11 +31,15 @@ GitHub Pages を使う場合：リポジトリの Settings → Pages で
 
 ## ロゴ
 
-Canva で作成（デザイン名「上原工業 ロゴ（UEHARA CONSTRUCTION）」）。
-編集: https://www.canva.com/d/Zm_M2boMF47m_58
+蛇口の形を「UEHARA / CONSTRUCTION / 上原工業」の文字で埋め、流れ出る水を「WATER / 水」の文字で描いたタイポグラフィロゴ。
 
-- `images/logo.png` … 通常版（明るい背景用）
-- `images/logo-white.png` … 白抜き版（紺など暗い背景用）
-- `images/logo-mark.png` … マークのみ（アイコン用）
+- `images/logo.png` / `logo-white.png` … 縦型（マーク＋社名）。明るい背景用 / 暗い背景用
+- `images/logo-header.png` / `logo-white-header.png` … 横型（マーク＋社名）
+- `images/logo-mark.png` / `logo-mark-white.png` … 文字で描いたマークのみ（大きく使う場所用）
+- `images/logo-mark-sm.png` / `logo-mark-white-sm.png` … 塗りつぶしのシンプル版（ヘッダーなど小さく使う場所用）
+- `favicon.png` / `apple-touch-icon.png` … シンプル版から作成
 
-Canva の無料プランでは透過PNGを書き出せないため、白背景で書き出したものを透過処理しています。
+## 写真について
+
+`images/photo-water-*.jpg` は Pinterest から取得した画像です。公開前に、撮影者・商用利用の可否を必ず確認し、
+不明な場合は写真AC・Unsplash・Pixabay などの利用可能な素材に差し替えてください。
