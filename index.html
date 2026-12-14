@@ -50,20 +50,22 @@
 
   <main id="top">
 
-    <!-- ===== メインビジュアル（スライドショー） ===== -->
+    <!-- ===== メインビジュアル（写真スライドショー） ===== -->
     <section class="hero" aria-label="メインビジュアル">
+      <div class="hero__slides" aria-hidden="true">
+        <div class="hero__slide is-active" style="background-image:url(images/photo-water-ripple.jpg)"></div>
+        <div class="hero__slide" style="background-image:url(images/photo-water-surface.jpg)"></div>
+        <div class="hero__slide" style="background-image:url(images/photo-water-splash.jpg)"></div>
+      </div>
       <div class="hero__content">
-        <p class="hero__en">BUILDING THE FOUNDATION OF<br>EVERYDAY LIFE.</p>
+        <p class="hero__en">WATER, ROADS AND<br>THE FOUNDATION OF EVERYDAY LIFE.</p>
         <h1 class="hero__title">
-          まちの足もとを、<br>
-          確かな技術で支える。
+          水と、道と、<br>
+          まちの暮らしを<br class="sp-only">支える。
         </h1>
         <p class="hero__text">埼玉県和光市の土木・上下水道工事</p>
       </div>
-
-      <div class="hero__visual" aria-hidden="true">
-        <img class="hero__illust" src="images/illust-hero.svg" alt="" width="1440" height="560">
-      </div>
+      <a href="#about" class="hero__scroll">SCROLL</a>
     </section>
 
     <!-- ===== 私たちについて ===== -->
@@ -89,7 +91,7 @@
           <p class="about__sign">代表取締役　<span>上原 哲也</span></p>
         </div>
         <div class="about__photo">
-          <img src="images/illust-about.svg" alt="上原工業の事務所と社員のイラスト" width="600" height="400" loading="lazy">
+          <img src="images/photo-water-hands.jpg" alt="手ですくった澄んだ水" width="736" height="1104" loading="lazy">
         </div>
       </div>
 
@@ -281,7 +283,7 @@
         </p>
         <a href="tel:0484611854" class="btn btn--accent">採用について問い合わせる</a>
         </div>
-        <img class="recruit__illust" src="images/illust-recruit.svg" alt="" width="600" height="400" loading="lazy">
+        <div class="recruit__photo"><img src="images/photo-water-pour.jpg" alt="器から注がれる水を手で受ける様子" width="736" height="920" loading="lazy"></div>
       </div>
     </section>
 

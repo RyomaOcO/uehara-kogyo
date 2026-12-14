@@ -42,6 +42,7 @@ h1, h2, h3, p { margin: 0; }
 
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .pc-only { display: inline; }
+.sp-only { display: none; }
 
 /* ---------- 見出し ---------- */
 .heading { display: flex; flex-direction: column; gap: 4px; margin-bottom: 56px; }
@@ -95,6 +96,14 @@ h1, h2, h3, p { margin: 0; }
 .logo__ja { font-weight: 700; font-size: 12px; letter-spacing: .14em; color: var(--blue); }
 .header.is-menu-open .logo__en,
 .header.is-menu-open .logo__ja { color: #fff; }
+/* 写真の上（スクロール前）は白い文字・白いロゴ */
+.header:not(.is-scrolled) { color: #fff; }
+.header:not(.is-scrolled) .logo__en,
+.header:not(.is-scrolled) .logo__ja { color: #fff; }
+.header:not(.is-scrolled) .logo__mark-img { opacity: 0; }
+.header:not(.is-scrolled) .logo__mark-img--white { opacity: 1; }
+.header:not(.is-scrolled) .gnav__list a:hover { color: var(--accent); }
+.logo__mark-img, .logo__en, .logo__ja { transition: opacity .35s, color .35s; }
 
 .gnav { display: flex; align-items: center; height: 100%; }
 .gnav__list { display: flex; gap: 36px; padding-right: 40px; }
@@ -127,36 +136,54 @@ h1, h2, h3, p { margin: 0; }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] span:nth-child(3) { top: 50%; transform: rotate(-45deg); }
 
-/* ---------- メインビジュアル ----------
-   文字エリアとイラストエリアを上下に分け、文字がイラストに重ならないようにする */
+/* ---------- メインビジュアル（水の写真スライドショー） ----------
+   写真の上に濃紺のグラデーションを重ね、白い文字がしっかり読めるようにする */
 .hero {
-  display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
-  color: var(--navy); background: linear-gradient(180deg, #dcebfa 0%, #f6f9fd 70%);
+  position: relative; display: flex; align-items: center; overflow: hidden;
+  min-height: 100vh; min-height: 100svh; color: #fff; background: var(--navy);
+}
+.hero__slides { position: absolute; inset: 0; }
+.hero__slide {
+  position: absolute; inset: 0; background: center / cover no-repeat;
+  opacity: 0; transform: scale(1.08);
+  transition: opacity 1.8s ease, transform 8s linear;
+}
+.hero__slide.is-active { opacity: 1; transform: scale(1); }
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(7,28,58,.86) 0%, rgba(11,42,85,.62) 45%, rgba(11,42,85,.15) 100%);
 }
 .hero__content {
-  width: 100%; max-width: 1200px; margin: 0 auto;
-  padding: calc(var(--header-h) + 6vh) 32px 40px;
+  position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: calc(var(--header-h) + 40px) 32px 96px;
 }
 .hero__en {
   font: 500 clamp(13px, 1.2vw, 16px)/1.6 var(--font-en);
-  letter-spacing: .2em; color: var(--blue); margin-bottom: 16px;
+  letter-spacing: .2em; color: #9fd0ff; margin-bottom: 20px;
 }
 .hero__title {
   font-family: var(--font-serif); font-weight: 700;
-  font-size: clamp(30px, 4.6vw, 62px); line-height: 1.45; letter-spacing: .08em;
+  font-size: clamp(32px, 5vw, 68px); line-height: 1.45; letter-spacing: .08em;
+  text-shadow: 0 2px 24px rgba(0,0,0,.35);
 }
 .hero__text {
-  display: inline-block; margin-top: 24px; padding: 6px 16px;
+  display: inline-block; margin-top: 28px; padding: 6px 16px;
   font-size: clamp(14px, 1.3vw, 17px); font-weight: 700;
-  background: var(--navy); color: #fff;
+  background: var(--accent); color: var(--navy);
 }
-.hero__visual {
-  position: relative; flex: 1 0 auto;
-  min-height: max(280px, 38.9vw); /* イラスト全体（1440×560）が切れずに収まる高さ */
+.hero__scroll {
+  position: absolute; z-index: 1; left: 50%; bottom: 24px; transform: translateX(-50%);
+  padding-bottom: 56px; font: 500 12px var(--font-en); letter-spacing: .2em; color: #fff;
 }
-.hero__illust {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center bottom;
+.hero__scroll::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 48px;
+  background: linear-gradient(#fff, transparent); animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
 /* ---------- 私たちについて ---------- */
@@ -179,7 +206,7 @@ h1, h2, h3, p { margin: 0; }
 .about__photo::before {
   content: ""; position: absolute; inset: 32px -32px -32px 32px; background: var(--blue-light); z-index: -1;
 }
-.about__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); }
+.about__photo img { width: 100%; aspect-ratio: 4 / 5; max-height: 640px; object-fit: cover; }
 
 .numbers {
   position: relative; margin-top: 120px;
@@ -223,7 +250,10 @@ h1, h2, h3, p { margin: 0; }
 .tags li { font-size: 12px; padding: 4px 14px; background: var(--blue-light); color: var(--blue); font-weight: 500; }
 
 /* ---------- 強み ---------- */
-.strength { padding: 120px 0; background: var(--navy); color: #fff; }
+.strength {
+  position: relative; padding: 120px 0; color: #fff;
+  background: linear-gradient(rgba(7,28,58,.88), rgba(11,42,85,.82)), url(../images/photo-water-surface.jpg) center / cover;
+}
 .strength-list { display: grid; grid-template-columns: repeat(3, 1fr); }
 .strength-item { padding: 8px 40px 16px; }
 .strength-item + .strength-item { border-left: 1px solid rgba(255,255,255,.2); }
@@ -269,7 +299,9 @@ h1, h2, h3, p { margin: 0; }
 .recruit .heading { margin-bottom: 40px; }
 .recruit__catch { font: 700 clamp(26px, 3.4vw, 44px)/1.5 var(--font-serif); margin-bottom: 24px; }
 .recruit__text { opacity: .9; margin-bottom: 40px; }
-.recruit__illust { width: 100%; }
+.recruit__photo { position: relative; }
+.recruit__photo::before { content: ""; position: absolute; inset: -20px 20px 20px -20px; border: 2px solid var(--accent); }
+.recruit__photo img { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; }
 
 /* ---------- 会社概要 ---------- */
 .company { padding: 120px 0; }
@@ -287,7 +319,7 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- お問い合わせ ---------- */
 .contact {
   position: relative; padding: 120px 0; text-align: center; color: #fff;
-  background: linear-gradient(135deg, var(--blue), var(--navy));
+  background: linear-gradient(135deg, rgba(31,90,166,.9), rgba(11,42,85,.92)), url(../images/photo-water-ripple.jpg) center / cover;
 }
 .contact .heading { margin-bottom: 32px; }
 .contact__text { margin-bottom: 40px; }
@@ -330,6 +362,8 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js-fade { opacity: 1; transform: none; transition: none; }
+  .hero__slide { transition: none; transform: none; }
+  .hero__scroll::after { animation: none; }
 }
 
 /* ==========================================================
@@ -362,7 +396,7 @@ h1, h2, h3, p { margin: 0; }
   .company__inner { grid-template-columns: 1fr; gap: 64px; }
   .about__photo { margin-right: 32px; }
   .recruit__inner { grid-template-columns: 1fr; }
-  .recruit__illust { max-width: 480px; margin: 0 auto; }
+  .recruit__photo { max-width: 480px; margin: 20px 0 0 20px; }
   .service-list { gap: 72px; }
   .service-item,
   .service-item--reverse { grid-template-columns: 1fr; padding: 0 32px; }
@@ -379,9 +413,11 @@ h1, h2, h3, p { margin: 0; }
 
 @media (max-width: 600px) {
   .container { padding-left: 16px; padding-right: 16px; }
-  .hero__content { padding: calc(var(--header-h) + 4vh) 16px 32px; }
+  .hero__content { padding: calc(var(--header-h) + 24px) 16px 120px; }
+  .hero::after { background: linear-gradient(180deg, rgba(7,28,58,.55) 0%, rgba(11,42,85,.78) 100%); }
   .header__inner { padding-left: 16px; }
   .pc-only { display: none; }
+  .sp-only { display: inline; }
   .logo { gap: 8px; }
   .logo__mark { width: 42px; height: 42px; }
   .logo__en { font-size: 15px; }
@@ -393,6 +429,7 @@ h1, h2, h3, p { margin: 0; }
   .about { padding: 24px 0 80px; }
   .bg-text { margin-bottom: 32px; }
   .about__photo { margin-right: 16px; }
+  .about__photo img { aspect-ratio: 4 / 3; }
   .about__photo::before { inset: 16px -16px -16px 16px; }
   .numbers { grid-template-columns: 1fr; margin-top: 80px; }
   .numbers li { padding: 24px 8px; display: flex; justify-content: space-between; align-items: baseline; }

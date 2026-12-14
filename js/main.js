@@ -31,6 +31,17 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // メインビジュアルの写真を順番に切り替え
+  var slides = document.querySelectorAll('.hero__slide');
+  if (slides.length > 1 && !reduceMotion) {
+    var current = 0;
+    setInterval(function () {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+    }, 6000);
+  }
+
   // スクロールで要素をふわっと表示
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
